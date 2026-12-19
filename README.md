@@ -1,20 +1,11 @@
 # OSINT Report Composer
 
-A Python utility for creating structured investigation reports, recording evidence, validating report completeness, and exporting JSON or Markdown.
+The Python implementation is in `report_composer.py`. Evidence and source attribution default to unverified, and validation handles an uninitialized report.
 
-## Run
+## Requirements
 
-```sh
-python report_composer.py create "Case review" report.json
-python report_composer.py validate report.json
-python report_composer.py export report.json --format markdown
-```
+Python 3.10 or later. The Multi-Search Launcher also requires `aiohttp` (`python -m pip install aiohttp`).
 
-Reports are saved locally as JSON. The tool does not transmit report contents.
+## Source
 
-## Tests
-
-```sh
-python -m pip install pytest
-pytest
-```
+The implementation is in the Python module at the repository root. Import the module to use its class API, or run the documented CLI commands where provided.
