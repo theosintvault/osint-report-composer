@@ -219,6 +219,14 @@ class ReportComposer:
     
     def validate_defensibility(self) -> Dict:
         """Check report for chain-of-custody integrity and defensibility."""
+        if not self.report_sections:
+            return {
+                "defensible": False,
+                "missing_sections": ["report"],
+                "warnings": ["Create or load a report before validation"],
+                "passed_checks": []
+            }
+
         validation = {
             "defensible": True,
             "missing_sections": [],
