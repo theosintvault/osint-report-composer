@@ -107,7 +107,7 @@ class ReportComposer:
                 "source": item.get("source", ""),
                 "collected_date": item.get("date", datetime.now().isoformat()),
                 "verified_by": item.get("verified_by", "Analyst"),
-                "integrity_status": "verified"
+                "integrity_status": item.get("integrity_status", "not_assessed")
             }
             self.report_sections["evidence_chain"]["primary_evidence"].append(chain_link)
         
@@ -146,7 +146,7 @@ class ReportComposer:
                 "source_type": source.get("type", ""),
                 "source_url": source.get("url", ""),
                 "access_date": source.get("date", datetime.now().isoformat()),
-                "verification_status": "verified"
+                "verification_status": source.get("verification_status", "not_assessed")
             })
         
         if secondary_sources:
