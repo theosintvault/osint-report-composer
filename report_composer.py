@@ -179,31 +179,31 @@ class ReportComposer:
             lines.append(f"# {self.report_sections['metadata']['title']}")
             lines.append(f"**Case ID:** {self.report_sections['metadata']['case_id']}")
             lines.append(f"**Created:** {self.report_sections['metadata']['created_at']}")
-            lines.append()
+            lines.append("")
             
             if self.report_sections["subject_metadata"]["subject_name"]:
                 lines.append("## Subject Information")
                 lines.append(f"**Name:** {self.report_sections['subject_metadata']['subject_name']}")
                 if self.report_sections["subject_metadata"]["aliases"]:
                     lines.append(f"**Aliases:** {', '.join(self.report_sections['subject_metadata']['aliases'])}")
-                lines.append()
+                lines.append("")
             
             if self.report_sections["scope_and_methodology"]["investigation_scope"]:
                 lines.append("## Scope and Methodology")
                 lines.append(self.report_sections["scope_and_methodology"]["investigation_scope"])
-                lines.append()
+                lines.append("")
             
             if self.report_sections["findings"]["key_findings"]:
                 lines.append("## Findings")
                 for finding in self.report_sections["findings"]["key_findings"]:
                     lines.append(f"- {finding}")
-                lines.append()
+                lines.append("")
             
             if self.report_sections["analytical_observations"]["conclusions"]:
                 lines.append("## Conclusions")
                 for conclusion in self.report_sections["analytical_observations"]["conclusions"]:
                     lines.append(f"- {conclusion}")
-                lines.append()
+                lines.append("")
             
             if self.report_sections["sources_and_attribution"]["primary_sources"]:
                 lines.append("## Sources")
