@@ -1,14 +1,20 @@
-# Report Composer
+# OSINT Report Composer
 
-Dynamic intelligence delivery system designed for the generation of standardized, professional OSINT reports.
+A Python utility for creating structured investigation reports, recording evidence, validating report completeness, and exporting JSON or Markdown.
 
-[Launch Composer](https://theosintvault.io)
+## Run
 
-## Core Capabilities
-* Schema Validation: Ensures all intelligence output meets standardized reporting protocols.
-* Modular Export: Generate redacted or full-spectrum briefings in multiple formats.
-* Integrity Management: Automated timestamping and source attribution for every report module.
+```sh
+python report_composer.py create "Case review" report.json
+python report_composer.py validate report.json
+python report_composer.py export report.json --format markdown
+```
 
-## Technical Specifications
-* Architecture: Client-side rendering
-* Output Formats: PDF / Markdown / JSON
+Reports are saved locally as JSON. The tool does not transmit report contents.
+
+## Tests
+
+```sh
+python -m pip install pytest
+pytest
+```
