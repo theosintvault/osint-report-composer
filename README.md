@@ -1,42 +1,32 @@
 # OSINT Report Composer
 
-A Python utility that builds an investigation report, saves it as JSON, and exports Markdown or text.
+This Python utility builds an investigation report and saves it as JSON. It can export the report as Markdown or plain text.
 
-## Input and output
+The report can include a title, case ID, subject details, findings, evidence, methods, risks, and source records. Supply those fields through the Python API or CLI.
 
-- **Input:** Report title, case ID, subject details, findings, evidence, methods, risks, and source records supplied through the Python API or CLI.
-- **Output:** A JSON report file, or a Markdown/text representation printed by the export command.
-
-## Privacy and storage
-
-This repository contains Python code, not the browser application. The CLI reads and writes files on the local filesystem. The code does not make network requests or use browser storage. It does not upload report contents.
-
-The current exporter supports JSON, Markdown, and text. PDF and DOCX export are not implemented.
-
-## Run
-
-Create a report file:
+## Create a report
 
 ```sh
 python report_composer.py create "Case review" reports/case-review.json --case-id case-001
 ```
 
-Export or validate an existing report:
+## Export or validate
 
 ```sh
 python report_composer.py export reports/case-review.json --format markdown
 python report_composer.py validate reports/case-review.json
 ```
 
-## What is in this repo
+## Local files
 
-- `.env.example`, `.gitattributes`, `.gitignore`: repository settings.
-- `.github/workflows/ci.yml`: test workflow.
-- `LICENSE`: license.
-- `README.md`: project instructions.
-- `SECURITY.md`: security reporting instructions.
-- `pyproject.toml`: package and pytest configuration.
-- `report_composer.py`: report model, JSON persistence, Markdown/text export, and validation.
-- `tests/test_smoke.py`: report save/load/export test.
+The CLI reads and writes files on the machine where it runs. It does not make network requests, use browser storage, or upload report contents.
 
-Live site: https://theosintvault.io
+JSON, Markdown, and text export are implemented. PDF and DOCX export are not.
+
+Run the tests:
+
+```sh
+pytest
+```
+
+The browser-based Report Composer at https://theosintvault.io/report-composer is a separate application. This repository contains the Python utility, not that application's frontend.
